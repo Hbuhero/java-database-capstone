@@ -7,25 +7,17 @@ import { patientSignup, patientLogin } from './services/patientServices.js';
 
 
 
-document.addEventListener("DOMContentLoaded", () => {
-  loadDoctorCards();
-});
+loadDoctorCards();
 
-document.addEventListener("DOMContentLoaded", () => {
-  const btn = document.getElementById("patientSignup");
-  if (btn) {
-    btn.addEventListener("click", () => openModal("patientSignup"));
-  }
-});
+const signupBtn = document.getElementById("patientSignup");
+if (signupBtn) {
+  signupBtn.addEventListener("click", () => openModal("patientSignup"));
+}
 
-document.addEventListener("DOMContentLoaded", () => {
-  const loginBtn = document.getElementById("patientLogin")
-  if (loginBtn) {
-    loginBtn.addEventListener("click", () => {
-      openModal("patientLogin")
-    })
-  }
-})
+const loginBtn = document.getElementById("patientLogin");
+if (loginBtn) {
+  loginBtn.addEventListener("click", () => openModal("patientLogin"));
+}
 
 function loadDoctorCards() {
   getDoctors()
@@ -43,9 +35,13 @@ function loadDoctorCards() {
     });
 }
 // Filter Input
-document.getElementById("searchBar").addEventListener("input", filterDoctorsOnChange);
-document.getElementById("filterTime").addEventListener("change", filterDoctorsOnChange);
-document.getElementById("filterSpecialty").addEventListener("change", filterDoctorsOnChange);
+const searchBarDoc = document.getElementById("searchBar");
+const filterTimeDoc = document.getElementById("filterTime");
+const filterSpecialtyDoc = document.getElementById("filterSpecialty");
+
+if (searchBarDoc) searchBarDoc.addEventListener("input", filterDoctorsOnChange);
+if (filterTimeDoc) filterTimeDoc.addEventListener("change", filterDoctorsOnChange);
+if (filterSpecialtyDoc) filterSpecialtyDoc.addEventListener("change", filterDoctorsOnChange);
 
 
 
@@ -120,9 +116,11 @@ window.loginPatient = async function () {
     if (response.ok) {
       const result = await response.json();
       console.log(result);
-      selectRole('loggedPatient');
-      localStorage.setItem('token', result.token)
+      setRole('loggedPatient');
+      localStorage.setItem('token', result.token);
+      localStorage.setItem('patientId', result.patientId);
       window.location.href = '/pages/loggedPatientDashboard.html';
+
     } else {
       alert('❌ Invalid credentials!');
     }

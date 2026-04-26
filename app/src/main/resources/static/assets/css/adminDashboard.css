@@ -1,94 +1,47 @@
-/*this is the style sheet for the adminDashboard. */
+/* adminDashboard.css — Smart Clinic Admin Dashboard */
 
-/* 
-Global Reset (`*`)
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
-* Purpose: Ensure consistent layout across all browsers.
-* Properties:
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  * `margin: 0` — removes default outer spacing from all elements.
-  * `padding: 0` — removes default inner spacing.
-  * `box-sizing: border-box` — ensures padding and borders are included within the total width/height of elements.
+html, body {
+  height:      100%;
+  font-family: 'Inter', system-ui, sans-serif;
+  background:  #0f172a;
+  color:       #f1f5f9;
+}
 
-Base HTML & Body (`html, body`)
+.wrapper {
+  display:        flex;
+  flex-direction: column;
+  min-height:     100vh;
+}
 
-* Purpose: Establish a full-height layout and apply a standard font across the page.
-* Properties:
+.main-content {
+  flex:       1;
+  background: linear-gradient(180deg, #0f172a 0%, #134e4a18 100%);
+}
 
-  * `height: 100%` — allows containers to stretch to the full viewport height.
-  * `font-family: Arial, sans-serif` — applies a clean, readable sans-serif font.
+/* ── Dashboard title area ── */
+.dashboard-title {
+  padding:      32px 32px 8px;
+  font-size:    28px;
+  font-weight:  700;
+  background:   linear-gradient(135deg, #5eead4, #0d9488);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
 
-Main Layout Wrapper (`.wrapper`)
+/* ── Filter & search bar (scoped override handled by style.css) ── */
+.search-filter-bar { border-radius: 0; }
 
-* Purpose: Create a flexible, vertical layout that fills the entire screen.
-* Properties:
+/* empty state */
+.empty-state {
+  text-align:    center;
+  padding:       60px 20px;
+  color:         #475569;
+  font-size:     16px;
+}
 
-  * `display: flex` — enables flexbox for layout control.
-  * `flex-direction: column` — stacks children vertically.
-  * `min-height: 100vh` — ensures the wrapper always covers full screen height.
-
-Section Heading (`h2`)
-
-* Purpose: Style the headings prominently for section separation.
-* Properties:
-
-  * `font-size: 32px` — makes the heading large and noticeable.
-  * `font-weight: bold` — emphasizes text.
-  * `margin-bottom: 50px` — creates space below the heading.
-  * `color: #003e3e` — uses a strong teal for visual anchoring.
-
-Main Content Section (`.main-content`)
-
-* Purpose: Layout the main content with padding and a background image.
-* Properties:
-
-  * `flex-grow: 1` — lets the content fill the available vertical space.
-  * `padding: 40px` — adds internal spacing around content.
-  * `display: flex` and `flex-direction: column` — organizes content in a vertical stack.
-  * `text-align: center` — centers the text.
-  * `background-image: url("index.png")` — sets a full-screen dashboard background.
-  * `background-size: cover` — ensures the image covers the whole section.
-  * `background-position: center` — centers the image.
-  * `background-repeat: no-repeat` — avoids tiling the image.
-  * `background-attachment: fixed` — fixes the image while scrolling.
-
-Primary Button (`button`)
-
-* Purpose: Design prominent, interactive buttons for main actions.
-
-* Properties:
-
-  * `background-color: #A62B1F` — sets a bold red color.
-  * `color: white` — makes text stand out.
-  * `border: none` — removes any outline/border.
-  * `border-radius: 12px` — creates rounded corners.
-  * `padding: 10px 20px` — gives space inside the button.
-  * `margin-top: 20px` — adds spacing above the button.
-  * `width: 200px` — ensures consistent button width.
-  * `cursor: pointer` — shows a hand icon on hover.
-  * `font-size: 16px` — makes the text readable.
-
-* On Hover:
-
-  * Retains the same red background to maintain branding.
-
-Admin Button (`.adminBtn`)
-
-* Purpose: Provide a secondary button style for admin-specific actions.
-
-* Properties:
-
-  * `background-color: #f4f4f4` — uses a light grey background.
-  * `color: #333` — uses dark text for contrast.
-  * `font-weight: bold` — emphasizes text.
-  * `width: 110px` — smaller, compact width.
-  * `padding: 10px 0` — vertical padding only.
-  * `border: none` — clean look.
-  * `cursor: pointer` — indicates it's clickable.
-
-* On Hover**:
-
-   Changes text color to `#A62B1F` for brand consistency while keeping the background same.
-
-
-*/
+.empty-state span { font-size: 48px; display: block; margin-bottom: 16px; }

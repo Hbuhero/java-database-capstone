@@ -1,97 +1,82 @@
-// patientServices
-import { API_BASE_URL } from "../config/config.js";
-const PATIENT_API = API_BASE_URL + '/patient'
+// patientServices.js
+import { PATIENT_ENDPOINT } from "../config/config.js";
 
-
-//For creating a patient in db
+// Register new patient
 export async function patientSignup(data) {
   try {
-    const response = await fetch(`${PATIENT_API}`,
-      {
-        method: "POST",
-        headers: {
-          "Content-type": "application/json"
-        },
-        body: JSON.stringify(data)
-      }
-    );
+    const response = await fetch(PATIENT_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
     const result = await response.json();
-    if (!response.ok) {
-      throw new Error(result.message);
-    }
-    return { success: response.ok, message: result.message }
-  }
-  catch (error) {
-    console.error("Error :: patientSignup :: ", error)
-    return { success: false, message: error.message }
+    if (!response.ok) throw new Error(result.message);
+    return { success: true, message: result.message };
+  } catch (error) {
+    console.error("Error :: patientSignup ::", error);
+    return { success: false, message: error.message };
   }
 }
 
-//For logging in patient
+// Login patient — returns raw Response so caller can check .ok
 export async function patientLogin(data) {
-  console.log("patientLogin :: ", data)
-  return await fetch(`${PATIENT_API}/login`, {
+  return await fetch(`${PATIENT_ENDPOINT}/login`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data)
   });
-
-
 }
 
-// For getting patient data (name ,id , etc ). Used in booking appointments
+// Get patient profile from token — used before booking
 export async function getPatientData(token) {
   try {
-    const response = await fetch(`${PATIENT_API}/${token}`);
+    const response = await fetch(`${PATIENT_ENDPOINT}/${token}`);
+    if (!response.ok) return null;
     const data = await response.json();
-    if (response.ok) return data.patient;
-    return null;
+    return data.patient || null;
   } catch (error) {
-    console.error("Error fetching patient details:", error);
+    console.error("Error :: getPatientData ::", error);
     return null;
   }
 }
 
-// the Backend API for fetching the patient record(visible in Doctor Dashboard) and Appointments (visible in Patient Dashboard) are same based on user(patient/doctor).
-export async function getPatientAppointments(id, token, user) {
+// Get patient's appointments  — backend: GET /patient/appointments/{patientId}/{token}/{role}
+export async function getPatientAppointments(patientId, token, role) {
   try {
-    const response = await fetch(`${PATIENT_API}/${id}/${user}/${token}`);
+    const response = await fetch(`${PATIENT_ENDPOINT}/appointments/${patientId}/${token}/${role}`);
+    if (!response.ok) return null;
     const data = await response.json();
-    console.log(data.appointments)
-    if (response.ok) {
-      return data.appointments;
-    }
-    return null;
-  }
-  catch (error) {
-    console.error("Error fetching patient details:", error);
+    return data.appointments || [];
+  } catch (error) {
+    console.error("Error :: getPatientAppointments ::", error);
     return null;
   }
 }
 
+// Filter patient appointments — backend: GET /patient/filter/{patientId}/{condition}/{name}/{token}
 export async function filterAppointments(condition, name, token) {
   try {
-    const response = await fetch(`${PATIENT_API}/filter/${condition}/${name}/${token}`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
+    // Retrieve patientId stored at login time
+    const patientId = localStorage.getItem("patientId");
+    if (!patientId) return { appointments: [] };
 
-    if (response.ok) {
-      const data = await response.json();
-      return data;
+    const c = condition || "null";
+    const n = name      || "null";
 
-    } else {
-      console.error("Failed to fetch doctors:", response.statusText);
-      return { appointments: [] };
-
-    }
+    const response = await fetch(`${PATIENT_ENDPOINT}/filter/${patientId}/${c}/${n}/${token}`);
+    if (response.ok) return await response.json();
+    console.error("filterAppointments failed:", response.statusText);
+    return { appointments: [] };
   } catch (error) {
-    console.error("Error:", error);
-    alert("Something went wrong!");
+    console.error("Error :: filterAppointments ::", error);
     return { appointments: [] };
   }
+}
+
+export const patientServices = {
+  patientSignup,
+  patientLogin,
+  getPatientData,
+  getPatientAppointments,
+  filterAppointments
 }

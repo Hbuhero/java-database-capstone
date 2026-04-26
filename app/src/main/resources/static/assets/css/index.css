@@ -1,53 +1,178 @@
-/* this is the style sheet file for index.htlm  */
+/* ============================================================
+   index.css — Landing / Role-Selection Page
+   ============================================================ */
 
-/* 
-**Global Reset (`*`)**
+/* ── Global Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-* Remove all default margin and padding.
-* Use `border-box` for sizing to include padding and border in element size.
+html, body {
+  height:      100%;
+  font-family: 'Inter', system-ui, sans-serif;
+  background:  #0f172a;
+  color:       #f1f5f9;
+}
 
-**Base (`html, body`)**
+/* ── Animated gradient background ── */
+body {
+  background: linear-gradient(135deg, #0f172a 0%, #134e4a 50%, #0f172a 100%);
+  background-size: 200% 200%;
+  animation: bgShift 10s ease infinite;
+}
 
-* Set height to 100% for full viewport layout.
-* Use the `'Roboto'` sans-serif font for modern, clean typography.
+@keyframes bgShift {
+  0%   { background-position: 0%   50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0%   50%; }
+}
 
-**Layout Wrapper (`.wrapper`)**
+.wrapper {
+  display:        flex;
+  flex-direction: column;
+  min-height:     100vh;
+}
 
-* Use a vertical flexbox layout.
-* Ensure the wrapper covers at least the full height of the screen (`min-height: 100vh`).
+/* ══════════════════════════════════════════
+   HERO / ROLE SELECTION
+══════════════════════════════════════════ */
+.main-content {
+  flex:            1;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  padding:         60px 24px;
+}
 
-**Heading (`h2`)**
+.role-selection {
+  text-align: center;
+  width:      100%;
+  max-width:  1000px;
+}
 
-* Set a large font size (`48px`) for prominence.
-* Add a bottom margin of `50px` for spacing.
-* Use a dark teal color (`#003e3e`).
-* Make the font bold and use a blended font stack (`'Alegreya', 'Roboto', sans-serif`) for elegant styling.
+.role-title {
+  font-size:     48px;
+  font-weight:   800;
+  letter-spacing: -1px;
+  background:    linear-gradient(135deg, #5eead4, #0d9488 50%, #5eead4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 14px;
+  animation:     fadeInDown 0.7s ease;
+}
 
-**Main Section (`.main-content`)**
+.role-subtitle {
+  font-size:     18px;
+  color:         #94a3b8;
+  margin-bottom: 52px;
+  animation:     fadeInDown 0.9s ease;
+}
 
-* Allow the section to grow to fill space with `flex-grow: 1`.
-* Add `40px` of internal padding.
-* Center content both horizontally and vertically using `justify-content` and `align-items`.
-* Display items in a column direction.
-* Center all text.
-* Apply a full-screen background image with:
+@keyframes fadeInDown {
+  from { opacity:0; transform: translateY(-20px); }
+  to   { opacity:1; transform: translateY(0);     }
+}
 
-  * `cover` size
-  * `center` positioning
-  * no repeat
-  * `fixed` attachment to keep image still during scroll
+/* ── Role Cards Grid ── */
+.role-cards {
+  display:               grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap:                   28px;
+}
 
-**Buttons (`button`)**
+.role-card {
+  background:      rgba(255,255,255,0.06);
+  backdrop-filter: blur(16px);
+  border:          1px solid rgba(255,255,255,0.12);
+  border-radius:   20px;
+  padding:         40px 28px;
+  cursor:          pointer;
+  transition:      all 0.3s cubic-bezier(0.4,0,0.2,1);
+  animation:       fadeInUp 0.7s ease both;
+  position:        relative;
+  overflow:        hidden;
+}
 
-* Style with a teal green background (`#015c5d`) and white text.
-* Remove borders and round the corners (`12px`).
-* Use `10px 20px` padding and set width to `200px`.
-* Add a top margin of `10px` for spacing.
-* Enable pointer cursor and readable font size (`16px`).
-* On hover, change background color to bold red (`#A62B1F`).
+.role-card::before {
+  content:    '';
+  position:   absolute;
+  inset:      0;
+  background: linear-gradient(135deg, rgba(13,148,136,0.1), transparent);
+  opacity:    0;
+  transition: opacity 0.3s ease;
+}
 
-**Dashboard Buttons (`.dashboard-btn`)**
+.role-card:hover {
+  transform:    translateY(-10px);
+  border-color: #0d9488;
+  box-shadow:   0 20px 60px rgba(13,148,136,0.35);
+}
 
-* Use the same base green background (`#015c5d`) as the default button.
-* On hover, darken the background to deep teal (`#003e3e`) for visual feedback.
- */
+.role-card:hover::before { opacity: 1; }
+
+/* staggered animation delay */
+.role-card:nth-child(1) { animation-delay: 0.1s; }
+.role-card:nth-child(2) { animation-delay: 0.25s; }
+.role-card:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes fadeInUp {
+  from { opacity:0; transform: translateY(30px); }
+  to   { opacity:1; transform: translateY(0);    }
+}
+
+.role-icon {
+  font-size:     64px;
+  margin-bottom: 20px;
+  display:       block;
+  filter:        drop-shadow(0 4px 16px rgba(13,148,136,0.5));
+  transition:    transform 0.3s ease;
+}
+
+.role-card:hover .role-icon { transform: scale(1.15) rotate(-3deg); }
+
+.role-card h2 {
+  font-size:     22px;
+  font-weight:   700;
+  color:         #5eead4;
+  margin-bottom: 10px;
+}
+
+.role-card p {
+  font-size:     14px;
+  color:         #94a3b8;
+  line-height:   1.7;
+  margin-bottom: 28px;
+}
+
+.role-btn {
+  display:       inline-block;
+  padding:       12px 28px;
+  background:    linear-gradient(135deg, #0d9488, #0f766e);
+  color:         #fff;
+  border:        none;
+  border-radius: 12px;
+  font-size:     14px;
+  font-weight:   600;
+  font-family:   inherit;
+  cursor:        pointer;
+  transition:    all 0.25s ease;
+  pointer-events: none; /* card itself handles click */
+}
+
+.role-card:hover .role-btn {
+  background:  linear-gradient(135deg, #0f766e, #065f46);
+  box-shadow:  0 0 24px rgba(13,148,136,0.5);
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .role-title    { font-size: 32px; }
+  .role-subtitle { font-size: 16px; }
+  .role-cards    { grid-template-columns: 1fr; gap: 18px; }
+  .role-card     { padding: 28px 20px; }
+}
+
+/* ── Buttons (base — used for global buttons outside nav) ── */
+button {
+  font-family: 'Inter', system-ui, sans-serif;
+  cursor: pointer;
+}

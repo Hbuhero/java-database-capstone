@@ -1,65 +1,64 @@
-/* This is the style sheet for the doctorDashboard.html */
-/* 
-**Table Header (`.table-header`)**
+/* doctorDashboard.css — Smart Clinic Doctor Dashboard */
 
-* Set font size to `24px` for clear emphasis.
-* Use a dark teal color (`#015c5d`) for consistency with the theme.
-* Add `30px` bottom margin and remove right margin.
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
-**Table Styling (`table`)**
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-* Make the table full width (`100%`).
-* Collapse borders for clean lines.
-* Use a `sans-serif` font.
-* Add `20px` top margin for spacing.
+html, body {
+  height:      100%;
+  font-family: 'Inter', system-ui, sans-serif;
+  background:  #0f172a;
+  color:       #f1f5f9;
+}
 
-**Table Head (`thead`)**
+.wrapper {
+  display:        flex;
+  flex-direction: column;
+  min-height:     100vh;
+}
 
-* Set a very light dark background (`#33333310`) for header row.
-* Use white text color (`#fff`).
+.main-content {
+  flex:       1;
+  background: linear-gradient(180deg, #0f172a 0%, #134e4a18 100%);
+}
 
-**Table Cells (`td, th`)**
+/* ── Table wrapper ── */
+#content {
+  padding:  24px 32px;
+  display:  block; /* override grid from style.css for table layout */
+}
 
-* Apply padding of `12px 16px` for spacing.
-* Center-align the text.
-* Add a subtle bottom border (`1px solid #ddd`).
+/* Appointment status badges */
+.status-badge {
+  display:       inline-block;
+  padding:       3px 12px;
+  border-radius: 20px;
+  font-size:     12px;
+  font-weight:   600;
+}
 
-**Table Row Styling**
+.status-badge.scheduled {
+  background:  rgba(13,148,136,0.2);
+  border:      1px solid #0d9488;
+  color:       #5eead4;
+}
 
-* Alternate row colors for better readability:
+.status-badge.completed {
+  background:  rgba(148,163,184,0.15);
+  border:      1px solid #64748b;
+  color:       #94a3b8;
+}
 
-  * Even rows: semi-transparent light grey (`#f9f9f959`).
-  * Odd rows: soft white background (`#ffffffc0`).
-* On hover: highlight row with a light teal overlay (`#015c5d39`).
+/* Date filter */
+#dateFilter {
+  color-scheme: dark;
+}
 
-**Prescription Button (`.prescription-btn`)**
-
-* Set size to `30px x 30px`.
-* Make it interactive with a pointer cursor.
-* Add transition effects for scale and brightness on hover.
-* On hover:
-
-  * Slightly enlarge (`scale(1.1)`)
-  * Brighten appearance
-* On click: slightly shrink (`scale(0.95)`).
-
-**No Record Message (`.noPatientRecord`)**
-
-* Use a `16px` italic grey font to indicate no data gently.
-
-**Today Button (`.today-btn`)**
-
-* Add right margin (`10px`).
-* Add padding (`10px`).
-* Set background color to teal green (`#015c5d`).
-
-**Date Picker (`.date-picker`)**
-
-* Add left margin (`10px`) and top margin (`13px`).
-* Round corners with `8px` radius.
-* Add padding (`10px`) and set fixed height (`30px`).
-
----
-
-Let me know if you'd like a consolidated style guide for the entire HospitalCRM frontend.
- */
+/* Empty state */
+.empty-state {
+  text-align:  center;
+  padding:     60px 20px;
+  color:       #475569;
+  font-size:   16px;
+}
+.empty-state span { font-size: 48px; display: block; margin-bottom: 16px; }
